@@ -6,7 +6,7 @@ tools: ["Arduino UNO Q", "MPU-6050 IMU", "Python", "scikit-learn", "PyTorch", "k
 course: "AI in Mobile Robots (ME 193)"
 date: "Fall 2026"
 sortDate: "2026-11"
-team: "Individual (gait identifier, step counter); team of 2 with Ani (navigator)"
+team: "Individual (gait identifier, step counter); team of 2 with Ani Gregori Asadourian (navigator)"
 role: ""
 featured: 5
 hero: "./hero.png"
@@ -104,7 +104,7 @@ source: "https://shimmering-cesium-c35.notion.site/"
 guessed: ["summary", "writeup"]  # fields Claude drafted — remove once confirmed
 ---
 
-The Anne-kle Monitor is an Arduino UNO Q and an MPU-6050 IMU in a 3D-printed case worn on the ankle. I built it up over three assignments: first a gait identifier, then a step counter driven by a neural network, and finally, with Ani, a campus navigator built on top of the step counter. Everything runs on the board itself, with a phone web page for live results and for recording new labeled data.
+The Anne-kle Monitor is an Arduino UNO Q and an MPU-6050 IMU in a 3D-printed case worn on the ankle. I built it up over three assignments: first a gait identifier, then a step counter driven by a neural network, and finally, with Ani Gregori Asadourian, a campus navigator built on top of the step counter. Everything runs on the board itself, with a phone web page for live results and for recording new labeled data.
 
 ## Part 1: Gait identifier
 
