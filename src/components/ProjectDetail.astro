@@ -13,6 +13,7 @@ const d = p.data;
 const { Content } = await render(p);
 const hasBody = (p.body || '').replace(/<!--[\s\S]*?-->/g, '').trim().length > 0;
 const og = await getImage({ src: d.hero, width: 1200, format: 'jpg' });
+const heroPoster = d.heroVideo ? await getImage({ src: d.hero, width: 1280, format: 'webp' }) : null;
 // Fields Claude guessed get a DRAFT marker on the dev server only (never in the published build).
 const isPortrait = (v: (typeof d.videos)[number]) => !youtubeId(v.youtube) && !!v.poster && v.poster.height > v.poster.width;
 const wideVideos = d.videos.filter((v) => !isPortrait(v));
@@ -39,8 +40,10 @@ const facts = [
   <article class="wrap project">
 
     <div class="hero">
-      <Picture src={d.hero} alt={d.heroAlt || d.title} widths={[640, 960, 1280, 1760]} sizes="(min-width: 1160px) 1100px, 100vw"
-        formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" layout="none" />
+      {d.heroVideo
+        ? <video src={fileUrl(p, d.heroVideo)} poster={heroPoster?.src} autoplay muted loop playsinline aria-label={d.heroAlt || d.title}></video>
+        : <Picture src={d.hero} alt={d.heroAlt || d.title} widths={[640, 960, 1280, 1760]} sizes="(min-width: 1160px) 1100px, 100vw"
+            formats={['avif', 'webp']} fallbackFormat="webp" loading="eager" fetchpriority="high" layout="none" />}
     </div>
 
     <div class="grid">
@@ -126,6 +129,7 @@ const facts = [
   .head .lead { margin-top: 14px; }
   .hero { border-radius: var(--radius); overflow: hidden; background: var(--surface-2); border: 1px solid var(--line); }
   .hero :global(img) { width: 100%; max-height: 640px; object-fit: contain; margin-inline: auto; }
+  .hero video { display: block; width: 100%; max-height: 640px; object-fit: contain; margin-inline: auto; }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 56px; margin-top: clamp(28px, 4vw, 48px); }
   .main, .facts { min-width: 0; }
   @media (min-width: 900px) {

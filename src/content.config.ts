@@ -24,6 +24,7 @@ const projects = defineCollection({
       hidden: z.boolean().default(false),
       hero: image(),
       heroAlt: z.string().default(''),
+      heroVideo: z.string().default(''), // optional looping clip shown instead of the hero image on the project page
       gallery: z
         .array(z.object({ src: image(), caption: z.string().default(''), group: z.string().default('') }))
         .default([]),

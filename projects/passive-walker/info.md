@@ -10,7 +10,8 @@ team: "Individual"
 role: ""
 featured: 0
 hero: "./hero.jpg"
-heroAlt: "A green passive dynamic walker standing at the top of a wooden ramp"
+heroAlt: "My green passive dynamic walker stepping down a wooden ramp"
+heroVideo: "media/videos/physical-walker.mp4"
 gallery:
   - src: "./media/block-diagram.png"
     caption: "The closed-loop pendulum: the controller measures θ and θ̇ and chooses the motor torque u"
@@ -24,14 +25,11 @@ gallery:
   - src: "./media/cobweb.png"
     caption: "Period doubling on a 1D map: with −1 < λ < 0 the cobweb spirals in; with λ < −1 the fixed point is unstable and the map alternates between two values"
     group: "The passive walker"
-videos:
-  - title: "My passive walker"
-    file: "media/videos/physical-walker.mp4"
-    poster: "./media/videos/physical-walker.jpg"
-    youtube: ""
-    description: "No motors, sensors or controller: it walks down the ramp on curved feet, rocking side to side so the swing foot clears the ground."
+videos: []
 documents: []
 links:
+  - label: "Original slideshow (Google Slides)"
+    url: "https://docs.google.com/presentation/d/1ysZjBkwG_ymVDZd71JkE4ta8CgI_KMqP7JEENDf4Dgk/edit?usp=sharing"
   - label: "Pendulum lab (SparcBot, Lab 2)"
     url: "/projects/sparcbot-cruise-control/#lab-2-modeling-a-motor-and-balancing-a-pendulum"
 source: ""
@@ -43,7 +41,7 @@ For my Nonlinear Dynamics and Chaos final project, I connected two systems I'd w
 
 Measured from upright, the pendulum obeys I θ̈ = mgℓ sin θ − c θ̇ + u, where u is an applied torque. Without input it has two kinds of equilibria: hanging straight down is a **center** (small swings are closed orbits around it), and balancing upright is a **saddle**. Any small error at the top grows, which is why an open-loop torque schedule can't keep it up.
 
-![Phase portrait of the free pendulum: hanging is a center, upright is a saddle, and separatrices divide swinging from rotating over the top](./media/phase-portrait.png)
+<video class="loop" src="/files/passive-walker/videos/phase-portrait.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Animated phase portrait of the free pendulum: hanging is a center, upright is a saddle, and separatrices divide swinging from rotating over the top"></video>
 
 ## Feedback as a bifurcation parameter
 
@@ -89,7 +87,7 @@ The original steady gait still exists past 0.0151 (dashed), but it's unstable, s
 
 In the chaotic range, two walkers that start 10⁻⁸ rad apart take completely different steps within about 50 steps, just like the logistic map. That's no coincidence: near each doubling, only one direction in the (θ, θ̇) plane matters, the eigenvector whose eigenvalue reaches −1. Errors in every other direction die out, so the walker's 2D map acts like a 1D map, and it follows the same universal period-doubling cascade.
 
-![Simulated walkers on three slopes (period 1, period 2, chaos), with the stance angle after each heel strike plotted on the right](./media/walking-animation.png)
+<video class="loop" src="/files/passive-walker/videos/walker-slopes.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Simulated walkers on three slopes (period 1, period 2, chaos), with the stance angle after each heel strike plotted on the right"></video>
 
 ## Keeping the walker upright
 
