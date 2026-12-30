@@ -1,11 +1,11 @@
 ---
 title: "SparcBot Cruise Control"
-summary: "From motor modeling to trajectory tracking: system identification, PD balancing of an inverted pendulum, PI control with anti-windup, feedforward + PI cruise control, and full-state feedback with observability on a differential-drive robot we assembled."
+summary: "From motor modeling to backing up a trailer: system identification, PD balancing of an inverted pendulum, PI control with anti-windup, feedforward + PI cruise control, full-state feedback with observability, and gain-scheduled LQR on a differential-drive robot we assembled."
 categories: ["Controls", "Robotics & Electronics"]
-tools: ["Python", "ROS 2", "Raspberry Pi", "System identification", "PID + feedforward", "Full-state feedback", "Observability analysis"]
+tools: ["Python", "ROS 2", "Raspberry Pi", "System identification", "PID + feedforward", "Full-state feedback", "Observability analysis", "LQR", "Gain scheduling"]
 course: "Digital Control of Dynamic Systems (ME 130)"
-date: "Fall 2026 (in progress)"
-sortDate: "2026-11"
+date: "Fall 2026"
+sortDate: "2026-12"
 team: "Team of 2 (with Zack Siminoff)"
 role: ""
 featured: 2
@@ -58,7 +58,24 @@ videos:
     poster: "./media/videos/ramp-drive.jpg"
     youtube: ""
     description: "Constant commanded speed while the robot drives from the floor onto a cardboard ramp."
-documents: []
+  - title: "Lab 7: open loop in simulation"
+    file: "media/videos/trailer-open-loop.mp4"
+    poster: "./media/videos/trailer-open-loop.jpg"
+    youtube: ""
+    description: "Reversing with no feedback: the commanded turn rate goes straight to the robot, and the trailer swings out and jackknifes."
+  - title: "Lab 7: closed loop in simulation"
+    file: "media/videos/trailer-closed-loop.mp4"
+    poster: "./media/videos/trailer-closed-loop.jpg"
+    youtube: ""
+    description: "The same simulator with our gain-scheduled LQR controller: the trailer holds its angle while reversing straight and through turns in both directions."
+  - title: "Lab 7: backing up the trailer on SparcBot"
+    file: "media/videos/trailer-hardware.mp4"
+    poster: "./media/videos/trailer-hardware.jpg"
+    youtube: ""
+    description: "The controller running on the robot while we change the commanded turn rate and push the trailer to disturb it."
+documents:
+  - title: "Lab 7 code: gain-scheduled LQR (tractor_trailer.py)"
+    file: "docs/lab7-code.pdf"
 links:
   - label: "Labs 2–3 code (ME130_Lab2)"
     url: "https://github.com/annejumper/ME130_Lab2"
@@ -106,4 +123,14 @@ We drove four laps back to back without moving the robot, measuring where it act
 
 In both experiments the first lap ended about 25 cm from the start, so a single lap already picks up noticeable error. The difference is that correction stops it from compounding. Sources of error we identified: when the car accelerates it tips forward, lifting the rear caster and unevenly loading the front wheels, which causes slip that the encoders count as motion. It also jitters and creeps after stopping, before we could stop the driver, so the pose changed slightly between the lap's end and our measurement. Smaller contributions come from wheel-radius and base-width errors, encoder noise, mismatched left and right motors, and our own tape-measure readings.
 
-The remaining labs build on this controller. I'll add them here as the course goes on.
+## Lab 7: backing up a trailer with gain-scheduled LQR
+
+For the last lab, we hitched a small trailer to SparcBot and made it drive in **reverse** without jackknifing. Anyone who has backed up a trailer knows the problem: driving forward, the trailer naturally falls in line behind you, but in reverse the hitch angle is unstable, and a small error grows until the trailer folds against the robot. A magnetic angle sensor (AS5600) on the hitch measures the angle φ between the robot and the trailer.
+
+- **Model.** With trailer length L = 0.081 m (hitch to the trailer's axle) and hitch offset a = 0.14 m behind the robot's axle, the hitch angle follows dφ/dt = −(v/L) sin φ − ω(1 + (a/L) cos φ), where v and ω are the robot's speed and turn rate.
+- **Equilibria.** For each commanded (v\*, ω\*), the robot and trailer drive steady circles at a fixed hitch angle φ\*. We solved for the φ\* closest to zero from the geometry of the two circles, with φ\* = 0 for driving straight and no solution when the turn is too tight for the trailer.
+- **Linearization.** Holding v = v\*, ω is the only input, and the error dynamics are scalar: d(φ − φ\*)/dt = A(φ − φ\*) + B(ω − ω\*). In reverse, A > 0 (for example A = 2.47 at v = −0.2 m/s), which is the jackknife instability. Going forward, A < 0 and the trailer is stable on its own.
+- **Scalar LQR.** For each operating point, we solved the scalar Riccati equation 2AP − (B²/R)P² = −Q for P > 0, which gives the closed form K = (A + √(A² + B²Q/R)) / B. With Q = R = 1, reversing at 0.2 m/s gives K ≈ −2.25.
+- **Gain scheduling.** One linearization is only valid near one operating point, so we built a table of gains over every commanded speed (−0.4 to 0.4 m/s) and turn rate (−0.5 to 0.5 rad/s). At each control step (50 Hz), the controller looks up the gain for the current command and sends ω = ω\* − K(φ − φ\*). Our tests checked that every entry makes the closed loop stable (A − BK < 0), and that turning left and right at the same speed use the same gain, as the symmetry requires.
+
+In the simulator, which adds sensor and process noise, driving in reverse open-loop jackknifed within seconds, while the closed-loop controller held the trailer through straight runs and turns in both directions. We then copied the same functions into the ROS 2 node on the robot, calibrated the hitch sensor's zero and sign, and drove it from the keyboard. It backed up straight and around turns, and recovered when we pushed the trailer (videos below).
