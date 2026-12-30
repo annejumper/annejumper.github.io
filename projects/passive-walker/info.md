@@ -31,11 +31,13 @@ videos:
     youtube: ""
     description: "No motors, sensors or controller: it walks down the ramp on curved feet, rocking side to side so the swing foot clears the ground."
 documents: []
-links: []
+links:
+  - label: "Pendulum lab (SparcBot, Lab 2)"
+    url: "/projects/sparcbot-cruise-control/#lab-2-modeling-a-motor-and-balancing-a-pendulum"
 source: ""
 guessed: ["summary", "tools"]  # fields Claude drafted — remove once confirmed
 ---
-For my Nonlinear Dynamics and Chaos final project, I connected two systems I'd worked with: an inverted pendulum balanced with feedback (from [SparcBot Lab 2](../sparcbot-cruise-control/)) and a passive dynamic walker. Both come down to the same ideas: fixed points, stability from eigenvalues, and bifurcations as a parameter changes. The difference is that the pendulum is a smooth, continuous system, while walking is a hybrid system that has to be studied one step at a time.
+For my Nonlinear Dynamics and Chaos final project, I connected two systems I'd worked with: an inverted pendulum balanced with feedback (from [Lab 2 of my SparcBot controls course](../sparcbot-cruise-control/#lab-2-modeling-a-motor-and-balancing-a-pendulum)) and a passive dynamic walker. Both come down to the same ideas: fixed points, stability from eigenvalues, and bifurcations as a parameter changes. The difference is that the pendulum is a smooth, continuous system, while walking is a hybrid system that has to be studied one step at a time.
 
 ## The pendulum: saddles and centers
 
@@ -55,7 +57,7 @@ From the Jacobian, the trace is always negative, so the determinant decides stab
 
 ![Bifurcation diagram of fixed points vs. feedback gain: a supercritical pitchfork at α = 1](./media/pitchfork.png)
 
-**Selecting our gains.** Linearized near upright and divided by I, the pendulum is θ̈ + bθ̇ − aθ = Ku, and our frequency-response fit gave b = 2.822, a = 42.04 and K = 53.95. With PD feedback this becomes θ̈ + (b + Kk<sub>d</sub>)θ̇ + (Kk<sub>p</sub> − a)θ = 0, so upright is stable only if k<sub>p</sub> > a/K ≈ 0.78, the pitchfork point. Matching coefficients to a critically damped response (ζ = 1, ω = 15 rad/s) gives k<sub>p</sub> = 4.95 and k<sub>d</sub> = 0.504. That puts k<sub>p</sub> at about 6.4 times the critical gain, well into the stable region. (On the real pendulum, a bug in our code swapped k<sub>p</sub> and k<sub>d</sub>, so it wasn't perfectly stable upright, but it was much better than without control and resisted pushes well.)
+**Selecting our gains.** Linearized near upright and divided by I, the pendulum is θ̈ + bθ̇ − aθ = Ku, and our frequency-response fit from the [pendulum lab](../sparcbot-cruise-control/#lab-2-modeling-a-motor-and-balancing-a-pendulum) gave b = 2.822, a = 42.04 and K = 53.95. With PD feedback this becomes θ̈ + (b + Kk<sub>d</sub>)θ̇ + (Kk<sub>p</sub> − a)θ = 0, so upright is stable only if k<sub>p</sub> > a/K ≈ 0.78, the pitchfork point. Matching coefficients to a critically damped response (ζ = 1, ω = 15 rad/s) gives k<sub>p</sub> = 4.95 and k<sub>d</sub> = 0.504. That puts k<sub>p</sub> at about 6.4 times the critical gain, well into the stable region. (On the real pendulum, a bug in our code swapped k<sub>p</sub> and k<sub>d</sub>, so it wasn't perfectly stable upright, but it was much better than without control and resisted pushes well. The balancing video is on the [SparcBot page](../sparcbot-cruise-control/#lab-2-modeling-a-motor-and-balancing-a-pendulum).)
 
 ## Walking without motors
 
