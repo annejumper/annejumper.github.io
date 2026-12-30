@@ -64,6 +64,16 @@ videos:
   - title: "Violin Modal Analysis (overview)"
     youtube: "https://youtu.be/c034S9YDnG0"
     description: "My summer research, explained."
+  - title: "Fall: automated data collection (timelapse)"
+    file: "media/videos/robot-timelapse.mp4"
+    poster: "./media/videos/robot-timelapse.jpg"
+    youtube: ""
+    description: "The UR3e arm working through the grid on a reference plate, probing each point's height and then striking it with the impact hammer."
+  - title: "Fall: hammer rig close-up"
+    file: "media/videos/hammer-rig.mp4"
+    poster: "./media/videos/hammer-rig.jpg"
+    youtube: ""
+    description: "The hammer rig striking the clamped plate, then the hits coming in live in ObieApp."
   - title: "Mode animation exported from ObieApp"
     file: "media/videos/mode-animation.mp4"
     poster: "./media/videos/mode-animation.jpg"
@@ -139,7 +149,7 @@ In the fall, I continued the project in ME 94 with Luca Lodewick and Chris Roger
 
 **Three supports.** I tested the plate hung on two rubber bands, resting on four corner screws, and with 15 mm of one edge clamped in a vise, each on a 15 mm grid with 2–5 hits averaged per point, and compared every measurement to COMSOL and to analytical plate solutions. COMSOL and the analytical results agreed within 0.3% for every setup.
 
-**Automated testing with a UR3e arm.** The arm carries the impact hammer to each grid point. It probes the plate's height first, then strikes from 0.5 mm above the surface, so the location, angle and force repeat from hit to hit. A plate takes 49–81 points (whatever fits the open area) and about 45 minutes at 72 points × 5 hits.
+**Automated testing with a UR3e arm.** The arm carries the impact hammer to each grid point. It probes the plate's height first, then strikes from 0.5 mm above the surface, so the location, angle and force repeat from hit to hit. A plate takes 49–81 points (whatever fits the open area) and about 45 minutes at 72 points × 5 hits. The timelapse and hammer rig videos below show it running.
 
 ![The UR3e arm and its workflow: save corners, plan grid, probe heights, hit and log](./media/poster-robot.png)
 
