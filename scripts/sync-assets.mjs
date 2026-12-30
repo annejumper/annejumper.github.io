@@ -48,9 +48,10 @@ rmSync(OUT, { recursive: true, force: true });
 const copies = [
   ...globSync('projects/*/docs/*.pdf'),
   ...globSync('projects/*/media/videos/*.mp4'),
+  ...globSync('projects/*/media/audio/*.{mp3,m4a}'),
 ];
 for (const src of copies) {
-  const dest = join(OUT, src.replace(/^projects\//, '').replace('/media/videos/', '/videos/'));
+  const dest = join(OUT, src.replace(/^projects\//, '').replace('/media/videos/', '/videos/').replace('/media/audio/', '/audio/'));
   mkdirSync(dirname(dest), { recursive: true });
   copyFileSync(src, dest);
   if (statSync(src).size > 95 * 1024 * 1024) {

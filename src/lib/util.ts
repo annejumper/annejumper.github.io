@@ -21,7 +21,7 @@ export const projectHref = (p: Project) => url(`projects/${p.id}/`);
 export const isResearch = (p: Project) => p.data.categories.includes(site.researchCategory);
 
 export const fileUrl = (p: Project, file: string) =>
-  url(`files/${p.id}/${file.replace(/^\.?\//, '').replace(/^media\/videos\//, 'videos/')}`);
+  url(`files/${p.id}/${file.replace(/^\.?\//, '').replace(/^media\/videos\//, 'videos/').replace(/^media\/audio\//, 'audio/')}`);
 
 export function youtubeId(v?: string | null) {
   if (!v) return '';

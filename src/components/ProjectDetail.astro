@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import Video from './Video.astro';
 import Gallery from './Gallery.astro';
 import Documents from './Documents.astro';
-import { url, projectHref, isResearch, youtubeId, type Project } from '../lib/util';
+import { url, projectHref, isResearch, youtubeId, fileUrl, type Project } from '../lib/util';
 
 interface Props { project: Project; prev?: Project; next?: Project; current?: 'projects' | 'research'; eyebrow?: string }
 const { project: p, prev, next, current = 'projects', eyebrow } = Astro.props;
@@ -71,6 +71,22 @@ const facts = [
       </div>
     </div>
 
+    {d.audio.length > 0 && (
+      <section class="block wide" aria-labelledby="audio-h">
+        <h2 id="audio-h" class="block-h">{d.audio.length > 1 ? 'Recordings' : 'Recording'}</h2>
+        <ul class="audio-list">
+          {d.audio.map((a) => (
+            <li class="audio-item">
+              <p class="audio-title"><strong>{a.title}</strong>{a.description && <span> — {a.description}</span>}</p>
+              <audio controls preload="none" src={fileUrl(p, a.file)}>
+                <a href={fileUrl(p, a.file)}>Download {a.title}</a>
+              </audio>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {d.videos.length > 0 && (
       <section class="block wide" aria-labelledby="videos-h">
         <h2 id="videos-h" class="block-h">{d.videos.length > 1 ? 'Videos' : 'Video'}</h2>
@@ -129,6 +145,12 @@ const facts = [
   .block { margin-top: clamp(40px, 6vw, 64px); }
   .main > .block:first-child { margin-top: 0; }
   .block-h { font-family: var(--font-display); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.01em; margin-bottom: 18px; }
+  .audio-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px; max-width: 900px; }
+  @media (min-width: 760px) { .audio-list { grid-template-columns: 1fr 1fr; gap: 24px 32px; } }
+  .audio-item { margin: 0; }
+  .audio-title { margin: 0 0 8px; font-size: var(--step--1); color: var(--muted); }
+  .audio-title strong { color: var(--text); font-weight: 600; }
+  .audio-item audio { width: 100%; }
   /* Wide videos (YouTube, landscape): the first is large; the rest sit two to a row */
   .videos-wide { display: grid; gap: 32px 24px; }
   @media (min-width: 760px) {

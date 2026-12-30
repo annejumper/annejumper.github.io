@@ -38,6 +38,15 @@ const projects = defineCollection({
           }),
         )
         .default([]),
+      audio: z
+        .array(
+          z.object({
+            title: z.string().default('Recording'),
+            file: z.string(), // media/audio/x.mp3 (self-hosted)
+            description: z.string().default(''),
+          }),
+        )
+        .default([]),
       documents: z
         .array(z.object({ title: z.string(), file: z.string(), description: z.string().default('') }))
         .default([]),
