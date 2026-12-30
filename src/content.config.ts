@@ -24,6 +24,8 @@ const projects = defineCollection({
       hidden: z.boolean().default(false),
       hero: image(),
       heroAlt: z.string().default(''),
+      heroYoutube: z.string().default(''), // YouTube URL featured at the top in place of the hero image (hero becomes its thumbnail)
+      heroYoutubeTitle: z.string().default(''),
       heroVideo: z.string().default(''), // optional looping clip shown instead of the hero image on the project page
       gallery: z
         .array(z.object({ src: image(), caption: z.string().default(''), group: z.string().default('') }))

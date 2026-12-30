@@ -10,6 +10,8 @@ team: "Team of 4 (with Ani Gregori Asadourian, Jake McPherson and Zack Siminoff)
 role: ""
 featured: 1
 hero: "./hero.jpg"
+heroYoutube: "https://youtu.be/PS3saijwbDg"
+heroYoutubeTitle: "Watch: the Bubble Bike in action"
 heroAlt: "Prototype 2 of the Bubble Bike: a green 3D-printed bubble machine with the Bubbles Not Bombs logo, mounted behind a bike seat"
 gallery:
   - src: "./media/p2-vents.jpg"
@@ -100,10 +102,11 @@ gallery:
     caption: "Air speed along the jet centerline for the 9 mm wand: the jet slows sharply just before the film"
     group: "COMSOL: blowing on the soap film"
 videos:
-  - title: "The Bubble Bike"
-    file: ""
-    youtube: "https://youtu.be/PS3saijwbDg"
-    description: "Our informational video: the problem, how the machine works, and riding with it."
+  - title: "Riding with Prototype 2"
+    file: "media/videos/riding.mp4"
+    poster: "./media/videos/riding.jpg"
+    youtube: ""
+    description: "Me pedaling the Bubble Bike: the dynamo on the rear wheel powers the machine, so bubbles stream out as long as I keep pedaling."
   - title: "Prototype 1 making bubbles"
     file: "media/videos/bubbles-side.mp4"
     poster: "./media/videos/bubbles-side.jpg"
@@ -129,7 +132,7 @@ guessed: ["summary", "writeup", "tools"]  # fields Claude drafted — remove onc
 ---
 For our senior design project, my team designed and built the **Bubble Bike** for **Dr. Zigs**, a sustainable bubble company. Its founder, Paola Dyboski Bryant, wanted pedal-powered bubbles that work while you ride. Existing bubble bikes are stationary show pieces, and handheld bubble machines can't mount to a bike or run without batteries. The hard part is motion: riding shakes the reservoir, and sloshing solution spills out of an open dip tray and foams up, which stops bubble production.
 
-Our final prototype mounts to the seatpost and runs entirely on pedal power. A dynamo on the rear wheel powers a pump, a spinning wheel of wands and a fan, so it makes bubbles only while you pedal, which fits the client's goal of encouraging active play. In testing it made **4–8 bubbles per second** at **2.5–4 in** across, beating both targets.
+Our final prototype mounts to the seatpost and runs entirely on pedal power. A dynamo on the rear wheel powers a pump, a spinning wheel of wands and a fan, so it makes bubbles only while you pedal, which fits the client's goal of encouraging active play. In testing it made **4–8 bubbles per second** at **2.5–4 in** across, beating both targets. The video at the top shows it in action and explains how it works.
 
 ## Requirements
 
