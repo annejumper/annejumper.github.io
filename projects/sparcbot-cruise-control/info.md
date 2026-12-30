@@ -6,7 +6,7 @@ tools: ["Python", "ROS 2", "Raspberry Pi", "System identification", "PID + feedf
 course: "Digital Control of Dynamic Systems (ME 130)"
 date: "Fall 2026"
 sortDate: "2026-12"
-team: "Team of 2 (with Zack Siminoff)"
+team: "Team of 2 (with Zachary Siminoff)"
 role: ""
 featured: 2
 hero: "./hero.jpg"
@@ -86,7 +86,7 @@ links:
 source: ""
 guessed: ["summary", "writeup", "tools"]  # fields Claude drafted — remove once confirmed
 ---
-Over the semester, my partner Zack Siminoff and I have been building up a cruise controller for a small differential-drive robot, one lab at a time. The teaching team wrote the ROS 2 framework, drivers and logging. Our work was to model the hardware, write the control laws, and tune them against measured data.
+Over the semester, my partner Zachary Siminoff and I have been building up a cruise controller for a small differential-drive robot, one lab at a time. The teaching team wrote the ROS 2 framework, drivers and logging. Our work was to model the hardware, write the control laws, and tune them against measured data.
 
 ## Lab 2: modeling a motor and balancing a pendulum
 

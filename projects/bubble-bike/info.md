@@ -6,7 +6,7 @@ tools: ["Onshape", "3D printing (PETG)", "COMSOL 6.4 (two-phase flow, moving mes
 course: "Senior Design"
 date: "Fall 2026"
 sortDate: "2026-12"
-team: "Team of 4 (with Ani Gregori Asadourian, Jake McPherson and Zack Siminoff)"
+team: "Team of 4 (with Ani Gregori Asadourian, Jake McPherson and Zachary Siminoff)"
 role: ""
 featured: 1
 hero: "./hero.jpg"
