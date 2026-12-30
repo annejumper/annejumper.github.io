@@ -3,7 +3,7 @@ title: "Violin Modal Analysis"
 summary: "Building experimental modal analysis tools for ObieApp over the summer, then validating the method in the fall on aluminum reference plates with a UR3e robot arm, incremental circle fitting and COMSOL, bringing most measured modes to within 8% of prediction."
 categories: ["Acoustics", "Research"]
 tools: ["Impact testing", "Accelerometer (PCB 352A21)", "FRF / coherence", "Circle fitting", "COMSOL", "UR3e robot arm", "Python", "JavaScript / PyScript", "Plotly"]
-course: "Summer Research Intern, Center for Engineering Education and Outreach (CEEO), Tufts; continued in ME 94 (fall)"
+course: "Summer Research Intern, Center for Engineering Education and Outreach (CEEO), Tufts; continued as independent research (ME 94) in the fall"
 date: "Summer–Fall 2026"
 sortDate: "2026-12"
 team: "Individual · mentored by Prof. Chris Rogers (CEEO), working alongside Luca Lodewick (guitar bracing research using modal analysis)"
@@ -49,7 +49,7 @@ gallery:
     caption: "Test station: the UR3e arm carries the impact hammer to each grid point"
     group: "Fall: reference plates"
   - src: "./media/hammer-rig-cad-1.png"
-    caption: "Hammer rig that mounts the impact hammer to the arm (CAD)"
+    caption: "The hammer rig Leia Hannes and I designed to mount the impact hammer on the arm (CAD)"
     group: "Fall: reference plates"
   - src: "./media/hammer-rig-cad-2.png"
     caption: "Hammer rig, second view (CAD)"
@@ -145,11 +145,11 @@ I also made two small browser tools for quick audio checks: a live [frequency de
 
 ## Fall (ME 94): validating the method on reference plates
 
-In the fall, I continued the project in ME 94 with Luca Lodewick and Chris Rogers, and presented it as a poster. A violin's voice depends on how its spruce top and maple back plates vibrate, and luthiers tune plates by tapping and listening, a skill that is hard to put into numbers. Before trusting our pipeline (hardware, robot and fitting software) on violin plates, we validated it on something we can predict: a 150 × 150 mm aluminum plate, measured at 0.75–0.80 mm thick (0.77 mm nominal, not the 1 mm I had modeled over the summer).
+In the fall, I continued the project as independent research (ME 94) with Luca Lodewick and Chris Rogers, and presented it as a poster. A violin's voice depends on how its spruce top and maple back plates vibrate, and luthiers tune plates by tapping and listening, a skill that is hard to put into numbers. Before trusting our pipeline (hardware, robot and fitting software) on violin plates, we validated it on something we can predict: a 150 × 150 mm aluminum plate, measured at 0.75–0.80 mm thick (0.77 mm nominal, not the 1 mm I had modeled over the summer).
 
 **Three supports.** I tested the plate hung on two rubber bands, resting on four corner screws, and with 15 mm of one edge clamped in a vise, each on a 15 mm grid with 2–5 hits averaged per point, and compared every measurement to COMSOL and to analytical plate solutions. COMSOL and the analytical results agreed within 0.3% for every setup.
 
-**Automated testing with a UR3e arm.** The arm carries the impact hammer to each grid point. It probes the plate's height first, then strikes from 0.5 mm above the surface, so the location, angle and force repeat from hit to hit. A plate takes 49–81 points (whatever fits the open area) and about 45 minutes at 72 points × 5 hits. The timelapse and hammer rig videos below show it running.
+**Automated testing with a UR3e arm.** The arm carries the impact hammer, in a rig Leia Hannes and I designed, to each grid point. It probes the plate's height first, then strikes from 0.5 mm above the surface, so the location, angle and force repeat from hit to hit. A plate takes 49–81 points (whatever fits the open area) and about 45 minutes at 72 points × 5 hits. The timelapse and hammer rig videos below show it running.
 
 ![The UR3e arm and its workflow: save corners, plan grid, probe heights, hit and log](./media/poster-robot.png)
 
