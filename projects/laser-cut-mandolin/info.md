@@ -1,5 +1,5 @@
 ---
-title: "Laser-Cut Mandolin"
+title: "Laser-Cut Mandolin (M-anne-dolin)"
 summary: "A fully acoustic, 8-string A-style mandolin built from stacked laser-cut birch layers, with a neck-to-body joint designed to carry the strings' bending load and 3D-printed PETG bridge and nut."
 categories: ["Acoustics", "Design", "Fabrication", "CAD"]
 tools: ["Onshape", "Laser cutting (birch)", "3D printing (PETG)", "Audacity"]
